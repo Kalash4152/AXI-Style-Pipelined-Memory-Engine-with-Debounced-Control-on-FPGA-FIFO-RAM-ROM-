@@ -1,5 +1,9 @@
 # AXI-Style Pipelined Memory Engine on FPGA
 
+## Board verification revision
+
+The default pipeline uses two eight-word buffers and a registered eight-entry ROM. A word transfers on valid and ready at the rising clock edge. DEPTH is a power of two of at least two. ADDR_WIDTH defaults to log2(DEPTH). DATA_WIDTH must represent every ROM address. Invalid configurations fail simulation at time zero. Assert reset across a rising edge to discard queued data. Transfers are disabled while reset is asserted. ROM entry i contains 10*(i+1), truncated to DATA_WIDTH. The button wrapper holds output ready high. The self-checking testbench separately fills, stalls, resets and drains the core.
+
 ## Overview
 
 This project implements a **fully synchronous pipelined memory datapath** on FPGA using:
