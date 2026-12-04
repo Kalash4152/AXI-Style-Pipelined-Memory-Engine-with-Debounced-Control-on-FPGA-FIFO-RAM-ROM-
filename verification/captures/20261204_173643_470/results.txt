@@ -1,0 +1,2 @@
+PASS run 1: reset and 16 switch inputs, handshakes, latency, data and LED bus
+PASS run 2: reset and 16 switch inputs, handshakes, latency, data and LED bus

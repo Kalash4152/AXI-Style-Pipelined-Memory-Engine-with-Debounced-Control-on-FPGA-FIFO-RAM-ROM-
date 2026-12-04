@@ -1,0 +1,2 @@
+Diagnostic session. Excluded from the passing board results.
+ERROR: [Labtoolstcl 44-152] hw_probe 'panel_trace[23:0]' does not have property 'TRIGGER_COMPARE_VMEMORYE'

@@ -1,0 +1,2 @@
+Diagnostic session. Excluded from the passing board results.
+Saved smoke

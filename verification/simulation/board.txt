@@ -1,0 +1,2 @@
+PASS board input sequence, output readout, and reset
+github_axi\verification\simulation\tb_board.v:31: $finish called at 10330000 (1ps)
