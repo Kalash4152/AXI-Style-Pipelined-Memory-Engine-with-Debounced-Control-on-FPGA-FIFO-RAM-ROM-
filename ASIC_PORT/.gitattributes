@@ -1,0 +1,2 @@
+# Preserve the exported views, logs and archive checksums byte for byte.
+* -text

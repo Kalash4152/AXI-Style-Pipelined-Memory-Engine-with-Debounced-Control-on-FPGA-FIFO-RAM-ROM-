@@ -1,0 +1,68 @@
+error:
+       … while calling the 'import' builtin
+         at «string»:1:2:
+            1| (import <nixpkgs> {}).bashInteractive
+             |  ^
+
+       … while realising the context of a path
+
+       … while calling the 'findFile' builtin
+         at «string»:1:9:
+            1| (import <nixpkgs> {}).bashInteractive
+             |         ^
+
+       error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I)
+uses bash from your environment
+++ dirname /home/kalash/asic/github_axi/ASIC_PORT/build.sh
++ cd /home/kalash/asic/github_axi/ASIC_PORT/..
++ tag=target10
++ e=ASIC_PORT/evidence
++ mkdir -p ASIC_PORT/evidence
+++ python3 -c 'import json;print(json.load(open("ASIC_PORT/config.json"))["DESIGN_NAME"])'
++ top=pipeline_top
++ [[ pipeline_top == ALU ]]
++ for d in 2 4 8 16
++ sim rtl-depth-2 -s tb_pipeline -Ptb_pipeline.D=2 rtldesign.v testbench.v
++ name=rtl-depth-2
++ shift
++ iverilog -g2012 -o ASIC_PORT/evidence/rtl-depth-2.vvp -s tb_pipeline -Ptb_pipeline.D=2 rtldesign.v testbench.v
++ timeout 90 vvp ASIC_PORT/evidence/rtl-depth-2.vvp
++ grep '512 ordered transfers' ASIC_PORT/evidence/rtl-depth-2.log
+PASS W=          8 D=          2, 512 ordered transfers with stalls and reset
++ for d in 2 4 8 16
++ sim rtl-depth-4 -s tb_pipeline -Ptb_pipeline.D=4 rtldesign.v testbench.v
++ name=rtl-depth-4
++ shift
++ iverilog -g2012 -o ASIC_PORT/evidence/rtl-depth-4.vvp -s tb_pipeline -Ptb_pipeline.D=4 rtldesign.v testbench.v
++ timeout 90 vvp ASIC_PORT/evidence/rtl-depth-4.vvp
++ grep '512 ordered transfers' ASIC_PORT/evidence/rtl-depth-4.log
+PASS W=          8 D=          4, 512 ordered transfers with stalls and reset
++ for d in 2 4 8 16
++ sim rtl-depth-8 -s tb_pipeline -Ptb_pipeline.D=8 rtldesign.v testbench.v
++ name=rtl-depth-8
++ shift
++ iverilog -g2012 -o ASIC_PORT/evidence/rtl-depth-8.vvp -s tb_pipeline -Ptb_pipeline.D=8 rtldesign.v testbench.v
++ timeout 90 vvp ASIC_PORT/evidence/rtl-depth-8.vvp
++ grep '512 ordered transfers' ASIC_PORT/evidence/rtl-depth-8.log
+PASS W=          8 D=          8, 512 ordered transfers with stalls and reset
++ for d in 2 4 8 16
++ sim rtl-depth-16 -s tb_pipeline -Ptb_pipeline.D=16 rtldesign.v testbench.v
++ name=rtl-depth-16
++ shift
++ iverilog -g2012 -o ASIC_PORT/evidence/rtl-depth-16.vvp -s tb_pipeline -Ptb_pipeline.D=16 rtldesign.v testbench.v
++ timeout 90 vvp ASIC_PORT/evidence/rtl-depth-16.vvp
++ grep '512 ordered transfers' ASIC_PORT/evidence/rtl-depth-16.log
+PASS W=          8 D=         16, 512 ordered transfers with stalls and reset
++ librelane --version
+LibreLane v3.0.17
+
+Copyright ©2025-2026 LibreLane Contributors
+
+Adapted from OpenLane 2.0
+Copyright ©2020-2025 Efabless Corporation
+
+Available under the Apache License, version 2. Included with the source code,
+but you can also get a copy at https://www.apache.org/licenses/LICENSE-2.0
+
+Included tools and utilities may be distributed under stricter licenses.
++ /usr/bin/time -v -o ASIC_PORT/evidence/target10-resources.log librelane --run-tag target10 ASIC_PORT/config.json

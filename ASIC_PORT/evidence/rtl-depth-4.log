@@ -1,0 +1,2 @@
+PASS W=          8 D=          4, 512 ordered transfers with stalls and reset
+testbench.v:69: $finish called at 9100000 (1ps)
