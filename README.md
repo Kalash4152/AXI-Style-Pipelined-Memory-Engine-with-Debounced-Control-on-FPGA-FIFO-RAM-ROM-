@@ -2,9 +2,25 @@
 
 ## ASIC layout at 100 MHz
 
-LibreLane 3.0.17 routed the `pipeline_top` core with the sky130A high-density standard-cell library. At the 10 ns clock target, the worst setup slack was **+1.071 ns** and the worst hold slack was **+0.097 ns** across nine extracted timing corners. Setup and hold total negative slack were zero. [Final GDSII](ASIC_PORT/final/gds/pipeline_top.gds) · [Build report](ASIC_PORT/STATUS.md) · [Per-corner timing](ASIC_PORT/evidence/signoff-corners.csv)
+LibreLane 3.0.17 routed the `pipeline_top` core using the sky130A high-density standard-cell library. [Final GDSII](ASIC_PORT/final/gds/pipeline_top.gds) · [Build report](ASIC_PORT/STATUS.md)
 
-Routing, Magic and KLayout reported zero DRC violations. Antenna checks passed and LVS matched. The depth-8 routed netlist passed 512 ordered transfers under stalls and reset. With output ready held high, all 32 directed transfers completed three clocks after acceptance. [Signoff and simulation evidence](ASIC_PORT/evidence)
+![Final routed layout of the depth-8 memory engine core, 109.845 by 120.565 micrometres](ASIC_PORT/final/render/pipeline_top.png)
+
+### Implementation and verification results
+
+| Measurement | Result |
+|---|---|
+| Layout dimensions | 109.845 × 120.565 µm |
+| Standard cells | 664 total, including 81 sequential cells |
+| Clock closure | 100 MHz (10 ns) across 9 extracted corners |
+| Worst setup slack | +1.071 ns |
+| Worst hold slack | +0.097 ns |
+| Total negative slack | 0 ns for setup and hold at every corner |
+| Physical verification | 0 routing, Magic and KLayout DRC violations. 0 antenna violations. LVS matched. |
+| Routed-netlist simulation | 512 transfers passed under stalls and reset. All 32 directed transfers completed in three clocks with output ready high |
+| Arty A7-100T board test | All 32 transfers across two runs passed handshake, latency, data and LED checks |
+
+[Per-corner timing](ASIC_PORT/evidence/signoff-corners.csv) · [Physical signoff](ASIC_PORT/evidence/acceptance.log) · [Simulation logs](ASIC_PORT/evidence) · [Board results](verification/captures/20261204_173643_470/results.txt)
 
 ## Board verification revision
 
