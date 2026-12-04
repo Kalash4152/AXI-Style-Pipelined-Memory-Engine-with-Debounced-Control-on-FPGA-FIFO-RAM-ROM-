@@ -1,0 +1,929 @@
+case,command,a,b,expected,observed
+reset,17,0,0,0,0
+MAC,16,128,128,16384,16384
+MAC,16,128,127,128,128
+MAC,16,127,128,4294951168,4294951168
+MAC,16,255,255,4294951169,4294951169
+MAC,16,0,128,4294951169,4294951169
+MAC,16,110,178,4294942589,4294942589
+MAC,16,21,1,4294942610,4294942610
+MAC,16,128,166,4294954130,4294954130
+MAC,16,119,217,4294949489,4294949489
+MAC,16,218,71,4294946791,4294946791
+MAC,16,150,45,4294942021,4294942021
+MAC,16,73,84,4294948153,4294948153
+MAC,16,205,150,4294953559,4294953559
+MAC,16,141,149,4294965864,4294965864
+MAC,16,92,10,4294966784,4294966784
+MAC,16,241,155,1003,1003
+MAC,16,142,65,4294960889,4294960889
+MAC,16,17,123,4294962980,4294962980
+MAC,16,92,166,4294954700,4294954700
+MAC,16,98,183,4294947546,4294947546
+MAC,16,246,37,4294947176,4294947176
+MAC,16,210,218,4294948924,4294948924
+MAC,16,195,15,4294948009,4294948009
+MAC,16,32,100,4294951209,4294951209
+MAC,16,154,138,4294963245,4294963245
+MAC,16,224,64,4294961197,4294961197
+MAC,16,192,247,4294961773,4294961773
+MAC,16,0,133,4294961773,4294961773
+MAC,16,165,255,4294961864,4294961864
+MAC,16,136,71,4294953344,4294953344
+MAC,16,155,68,4294946476,4294946476
+MAC,16,102,65,4294953106,4294953106
+MAC,16,27,203,4294951675,4294951675
+MAC,16,86,59,4294956749,4294956749
+MAC,16,149,8,4294955893,4294955893
+MAC,16,234,22,4294955409,4294955409
+MAC,16,215,124,4294950325,4294950325
+MAC,16,158,194,4294956401,4294956401
+MAC,16,39,29,4294957532,4294957532
+MAC,16,230,159,4294960054,4294960054
+MAC,16,98,6,4294960642,4294960642
+MAC,16,255,186,4294960712,4294960712
+MAC,16,106,142,4294948628,4294948628
+MAC,16,35,97,4294952023,4294952023
+MAC,16,126,80,4294962103,4294962103
+MAC,16,80,174,4294955543,4294955543
+MAC,16,87,166,4294947713,4294947713
+MAC,16,90,46,4294951853,4294951853
+MAC,16,250,235,4294951979,4294951979
+MAC,16,122,35,4294956249,4294956249
+MAC,16,181,213,4294959474,4294959474
+MAC,16,150,55,4294953644,4294953644
+MAC,16,102,137,4294941506,4294941506
+MAC,16,130,139,4294956248,4294956248
+MAC,16,91,60,4294961708,4294961708
+MAC,16,51,158,4294956710,4294956710
+MAC,16,92,110,4294966830,4294966830
+MAC,16,156,121,4294954730,4294954730
+MAC,16,103,248,4294953906,4294953906
+MAC,16,202,244,4294954554,4294954554
+MAC,16,176,98,4294946714,4294946714
+MAC,16,90,208,4294942394,4294942394
+MAC,16,189,192,4294946682,4294946682
+MAC,16,3,226,4294946592,4294946592
+MAC,16,170,5,4294946162,4294946162
+MAC,16,109,170,4294936788,4294936788
+MAC,16,52,206,4294934188,4294934188
+MAC,16,51,61,4294937299,4294937299
+MAC,16,77,167,4294930446,4294930446
+ALU,0,0,0,65536,65536
+ALU,0,255,255,131326,131326
+ALU,0,127,1,524416,524416
+ALU,0,128,1,129,129
+ALU,0,7,3,10,10
+ALU,0,50,0,50,50
+ALU,0,255,206,131277,131277
+ALU,0,154,140,655398,655398
+ALU,0,214,2,216,216
+ALU,0,112,50,524450,524450
+ALU,0,192,36,228,228
+ALU,0,241,111,131168,131168
+ALU,0,145,152,655401,655401
+ALU,0,5,207,212,212
+ALU,0,206,230,131252,131252
+ALU,0,116,14,524418,524418
+ALU,0,164,127,131107,131107
+ALU,0,21,193,214,214
+ALU,0,44,233,131093,131093
+ALU,0,183,118,131117,131117
+ALU,0,7,249,196608,196608
+ALU,0,162,56,218,218
+ALU,1,0,0,65536,65536
+ALU,1,255,255,65536,65536
+ALU,1,127,1,126,126
+ALU,1,128,1,524415,524415
+ALU,1,7,3,4,4
+ALU,1,50,0,50,50
+ALU,1,152,164,131316,131316
+ALU,1,71,106,131293,131293
+ALU,1,17,113,131232,131232
+ALU,1,179,17,162,162
+ALU,1,202,44,158,158
+ALU,1,18,27,131319,131319
+ALU,1,173,181,131320,131320
+ALU,1,47,98,131277,131277
+ALU,1,154,98,524344,524344
+ALU,1,92,82,10,10
+ALU,1,119,142,655593,655593
+ALU,1,66,179,655503,655503
+ALU,1,218,232,131314,131314
+ALU,1,125,231,655510,655510
+ALU,1,248,133,115,115
+ALU,1,206,158,48,48
+ALU,2,0,0,65536,65536
+ALU,2,255,255,255,255
+ALU,2,127,1,1,1
+ALU,2,128,1,65536,65536
+ALU,2,7,3,3,3
+ALU,2,50,0,65536,65536
+ALU,2,101,40,32,32
+ALU,2,207,81,65,65
+ALU,2,191,167,167,167
+ALU,2,191,52,52,52
+ALU,2,198,219,194,194
+ALU,2,155,119,19,19
+ALU,2,159,117,21,21
+ALU,2,86,90,82,82
+ALU,2,33,149,1,1
+ALU,2,29,19,17,17
+ALU,2,104,252,104,104
+ALU,2,74,163,2,2
+ALU,2,20,67,65536,65536
+ALU,2,250,193,192,192
+ALU,2,120,23,16,16
+ALU,2,224,76,64,64
+ALU,3,0,0,65536,65536
+ALU,3,255,255,255,255
+ALU,3,127,1,127,127
+ALU,3,128,1,129,129
+ALU,3,7,3,7,7
+ALU,3,50,0,50,50
+ALU,3,97,164,229,229
+ALU,3,88,57,121,121
+ALU,3,41,220,253,253
+ALU,3,145,217,217,217
+ALU,3,220,52,252,252
+ALU,3,160,207,239,239
+ALU,3,19,58,59,59
+ALU,3,130,179,179,179
+ALU,3,52,54,54,54
+ALU,3,61,109,125,125
+ALU,3,128,36,164,164
+ALU,3,61,138,191,191
+ALU,3,51,23,55,55
+ALU,3,90,24,90,90
+ALU,3,242,189,255,255
+ALU,3,159,55,191,191
+ALU,4,0,0,65536,65536
+ALU,4,255,255,65536,65536
+ALU,4,127,1,126,126
+ALU,4,128,1,129,129
+ALU,4,7,3,4,4
+ALU,4,50,0,50,50
+ALU,4,60,91,103,103
+ALU,4,123,127,4,4
+ALU,4,15,127,112,112
+ALU,4,178,161,19,19
+ALU,4,101,81,52,52
+ALU,4,44,199,235,235
+ALU,4,212,214,2,2
+ALU,4,254,78,176,176
+ALU,4,109,115,30,30
+ALU,4,59,255,196,196
+ALU,4,124,193,189,189
+ALU,4,73,29,84,84
+ALU,4,212,60,232,232
+ALU,4,223,127,160,160
+ALU,4,95,3,92,92
+ALU,4,40,150,190,190
+ALU,5,0,0,65536,65536
+ALU,5,255,255,131326,131326
+ALU,5,127,1,254,254
+ALU,5,128,1,196608,196608
+ALU,5,7,3,14,14
+ALU,5,50,0,100,100
+ALU,5,245,62,131306,131306
+ALU,5,44,233,88,88
+ALU,5,91,169,182,182
+ALU,5,24,174,48,48
+ALU,5,53,224,106,106
+ALU,5,61,40,122,122
+ALU,5,247,239,131310,131310
+ALU,5,218,172,131252,131252
+ALU,5,167,188,131150,131150
+ALU,5,220,240,131256,131256
+ALU,5,97,49,194,194
+ALU,5,8,23,16,16
+ALU,5,186,54,131188,131188
+ALU,5,78,189,156,156
+ALU,5,128,84,196608,196608
+ALU,5,243,237,131302,131302
+ALU,6,0,0,65536,65536
+ALU,6,255,255,131199,131199
+ALU,6,127,1,131135,131135
+ALU,6,128,1,64,64
+ALU,6,7,3,131075,131075
+ALU,6,50,0,25,25
+ALU,6,31,217,131087,131087
+ALU,6,222,50,111,111
+ALU,6,154,124,77,77
+ALU,6,110,93,55,55
+ALU,6,203,3,131173,131173
+ALU,6,27,131,131085,131085
+ALU,6,34,57,17,17
+ALU,6,111,34,131127,131127
+ALU,6,224,185,112,112
+ALU,6,189,104,131166,131166
+ALU,6,88,202,44,44
+ALU,6,133,83,131138,131138
+ALU,6,174,239,87,87
+ALU,6,221,183,131182,131182
+ALU,6,54,176,27,27
+ALU,6,102,88,51,51
+ALU,7,0,0,65536,65536
+ALU,7,255,255,327169,327169
+ALU,7,127,1,127,127
+ALU,7,128,1,128,128
+ALU,7,7,3,21,21
+ALU,7,50,0,65536,65536
+ALU,7,65,47,3055,3055
+ALU,7,195,40,7800,7800
+ALU,7,255,251,326149,326149
+ALU,7,236,10,2360,2360
+ALU,7,38,154,5852,5852
+ALU,7,46,149,6854,6854
+ALU,7,73,36,2628,2628
+ALU,7,186,225,303994,303994
+ALU,7,158,145,22910,22910
+ALU,7,69,168,11592,11592
+ALU,7,209,51,10659,10659
+ALU,7,250,75,18750,18750
+ALU,7,80,157,12560,12560
+ALU,7,192,209,302272,302272
+ALU,7,32,51,1632,1632
+ALU,7,85,236,20060,20060
+ALU,8,0,0,851967,851967
+ALU,8,255,255,1,1
+ALU,8,127,1,127,127
+ALU,8,128,1,128,128
+ALU,8,7,3,258,258
+ALU,8,50,0,851967,851967
+ALU,8,148,66,4098,4098
+ALU,8,216,8,27,27
+ALU,8,61,227,15616,15616
+ALU,8,101,246,25856,25856
+ALU,8,15,214,3840,3840
+ALU,8,140,214,297984,297984
+ALU,8,247,3,338,338
+ALU,8,162,156,1537,1537
+ALU,8,202,181,5377,5377
+ALU,8,139,104,8961,8961
+ALU,8,250,122,1538,1538
+ALU,8,31,169,7936,7936
+ALU,8,10,220,2560,2560
+ALU,8,17,33,4352,4352
+ALU,8,32,125,8192,8192
+ALU,8,130,52,6658,6658
+adjacent ADD/DIV0,19,4,5,4294901769,4294901769
+memory full/reset/stall,18,0,0,0,0
+memory captured word,20,0,0,10,10
+memory captured word,20,1,0,20,20
+memory captured word,20,2,0,30,30
+memory captured word,20,3,0,40,40
+memory captured word,20,4,0,50,50
+memory captured word,20,5,0,60,60
+memory captured word,20,6,0,70,70
+memory captured word,20,7,0,80,80
+memory captured word,20,8,0,10,10
+memory captured word,20,9,0,20,20
+memory captured word,20,10,0,30,30
+memory captured word,20,11,0,40,40
+memory captured word,20,12,0,50,50
+memory captured word,20,13,0,60,60
+memory captured word,20,14,0,70,70
+memory captured word,20,15,0,80,80
+memory captured word,20,16,0,10,10
+memory captured word,20,17,0,20,20
+memory captured word,20,18,0,30,30
+memory captured word,20,19,0,40,40
+memory captured word,20,20,0,50,50
+memory captured word,20,21,0,60,60
+memory captured word,20,22,0,70,70
+memory captured word,20,23,0,80,80
+memory captured word,20,24,0,10,10
+memory captured word,20,25,0,20,20
+memory captured word,20,26,0,30,30
+memory captured word,20,27,0,40,40
+memory captured word,20,28,0,50,50
+memory captured word,20,29,0,60,60
+memory captured word,20,30,0,70,70
+memory captured word,20,31,0,80,80
+memory captured word,20,32,0,10,10
+memory captured word,20,33,0,20,20
+memory captured word,20,34,0,30,30
+memory captured word,20,35,0,40,40
+memory captured word,20,36,0,50,50
+memory captured word,20,37,0,60,60
+memory captured word,20,38,0,70,70
+memory captured word,20,39,0,80,80
+memory captured word,20,40,0,10,10
+memory captured word,20,41,0,20,20
+memory captured word,20,42,0,30,30
+memory captured word,20,43,0,40,40
+memory captured word,20,44,0,50,50
+memory captured word,20,45,0,60,60
+memory captured word,20,46,0,70,70
+memory captured word,20,47,0,80,80
+memory captured word,20,48,0,10,10
+memory captured word,20,49,0,20,20
+memory captured word,20,50,0,30,30
+memory captured word,20,51,0,40,40
+memory captured word,20,52,0,50,50
+memory captured word,20,53,0,60,60
+memory captured word,20,54,0,70,70
+memory captured word,20,55,0,80,80
+memory captured word,20,56,0,10,10
+memory captured word,20,57,0,20,20
+memory captured word,20,58,0,30,30
+memory captured word,20,59,0,40,40
+memory captured word,20,60,0,50,50
+memory captured word,20,61,0,60,60
+memory captured word,20,62,0,70,70
+memory captured word,20,63,0,80,80
+memory full/reset/stall,18,3,0,0,0
+memory captured word,20,0,0,40,40
+memory captured word,20,1,0,50,50
+memory captured word,20,2,0,60,60
+memory captured word,20,3,0,70,70
+memory captured word,20,4,0,80,80
+memory captured word,20,5,0,10,10
+memory captured word,20,6,0,20,20
+memory captured word,20,7,0,30,30
+memory captured word,20,8,0,40,40
+memory captured word,20,9,0,50,50
+memory captured word,20,10,0,60,60
+memory captured word,20,11,0,70,70
+memory captured word,20,12,0,80,80
+memory captured word,20,13,0,10,10
+memory captured word,20,14,0,20,20
+memory captured word,20,15,0,30,30
+memory captured word,20,16,0,40,40
+memory captured word,20,17,0,50,50
+memory captured word,20,18,0,60,60
+memory captured word,20,19,0,70,70
+memory captured word,20,20,0,80,80
+memory captured word,20,21,0,10,10
+memory captured word,20,22,0,20,20
+memory captured word,20,23,0,30,30
+memory captured word,20,24,0,40,40
+memory captured word,20,25,0,50,50
+memory captured word,20,26,0,60,60
+memory captured word,20,27,0,70,70
+memory captured word,20,28,0,80,80
+memory captured word,20,29,0,10,10
+memory captured word,20,30,0,20,20
+memory captured word,20,31,0,30,30
+memory captured word,20,32,0,40,40
+memory captured word,20,33,0,50,50
+memory captured word,20,34,0,60,60
+memory captured word,20,35,0,70,70
+memory captured word,20,36,0,80,80
+memory captured word,20,37,0,10,10
+memory captured word,20,38,0,20,20
+memory captured word,20,39,0,30,30
+memory captured word,20,40,0,40,40
+memory captured word,20,41,0,50,50
+memory captured word,20,42,0,60,60
+memory captured word,20,43,0,70,70
+memory captured word,20,44,0,80,80
+memory captured word,20,45,0,10,10
+memory captured word,20,46,0,20,20
+memory captured word,20,47,0,30,30
+memory captured word,20,48,0,40,40
+memory captured word,20,49,0,50,50
+memory captured word,20,50,0,60,60
+memory captured word,20,51,0,70,70
+memory captured word,20,52,0,80,80
+memory captured word,20,53,0,10,10
+memory captured word,20,54,0,20,20
+memory captured word,20,55,0,30,30
+memory captured word,20,56,0,40,40
+memory captured word,20,57,0,50,50
+memory captured word,20,58,0,60,60
+memory captured word,20,59,0,70,70
+memory captured word,20,60,0,80,80
+memory captured word,20,61,0,10,10
+memory captured word,20,62,0,20,20
+memory captured word,20,63,0,30,30
+memory full/reset/stall,18,255,0,0,0
+memory captured word,20,0,0,80,80
+memory captured word,20,1,0,10,10
+memory captured word,20,2,0,20,20
+memory captured word,20,3,0,30,30
+memory captured word,20,4,0,40,40
+memory captured word,20,5,0,50,50
+memory captured word,20,6,0,60,60
+memory captured word,20,7,0,70,70
+memory captured word,20,8,0,80,80
+memory captured word,20,9,0,10,10
+memory captured word,20,10,0,20,20
+memory captured word,20,11,0,30,30
+memory captured word,20,12,0,40,40
+memory captured word,20,13,0,50,50
+memory captured word,20,14,0,60,60
+memory captured word,20,15,0,70,70
+memory captured word,20,16,0,80,80
+memory captured word,20,17,0,10,10
+memory captured word,20,18,0,20,20
+memory captured word,20,19,0,30,30
+memory captured word,20,20,0,40,40
+memory captured word,20,21,0,50,50
+memory captured word,20,22,0,60,60
+memory captured word,20,23,0,70,70
+memory captured word,20,24,0,80,80
+memory captured word,20,25,0,10,10
+memory captured word,20,26,0,20,20
+memory captured word,20,27,0,30,30
+memory captured word,20,28,0,40,40
+memory captured word,20,29,0,50,50
+memory captured word,20,30,0,60,60
+memory captured word,20,31,0,70,70
+memory captured word,20,32,0,80,80
+memory captured word,20,33,0,10,10
+memory captured word,20,34,0,20,20
+memory captured word,20,35,0,30,30
+memory captured word,20,36,0,40,40
+memory captured word,20,37,0,50,50
+memory captured word,20,38,0,60,60
+memory captured word,20,39,0,70,70
+memory captured word,20,40,0,80,80
+memory captured word,20,41,0,10,10
+memory captured word,20,42,0,20,20
+memory captured word,20,43,0,30,30
+memory captured word,20,44,0,40,40
+memory captured word,20,45,0,50,50
+memory captured word,20,46,0,60,60
+memory captured word,20,47,0,70,70
+memory captured word,20,48,0,80,80
+memory captured word,20,49,0,10,10
+memory captured word,20,50,0,20,20
+memory captured word,20,51,0,30,30
+memory captured word,20,52,0,40,40
+memory captured word,20,53,0,50,50
+memory captured word,20,54,0,60,60
+memory captured word,20,55,0,70,70
+memory captured word,20,56,0,80,80
+memory captured word,20,57,0,10,10
+memory captured word,20,58,0,20,20
+memory captured word,20,59,0,30,30
+memory captured word,20,60,0,40,40
+memory captured word,20,61,0,50,50
+memory captured word,20,62,0,60,60
+memory captured word,20,63,0,70,70
+reset,17,0,0,0,0
+MAC,16,128,128,16384,16384
+MAC,16,128,127,128,128
+MAC,16,127,128,4294951168,4294951168
+MAC,16,255,255,4294951169,4294951169
+MAC,16,0,128,4294951169,4294951169
+MAC,16,82,184,4294945265,4294945265
+MAC,16,212,152,4294949841,4294949841
+MAC,16,147,238,4294951803,4294951803
+MAC,16,234,132,4294954531,4294954531
+MAC,16,239,193,4294955602,4294955602
+MAC,16,240,71,4294954466,4294954466
+MAC,16,224,239,4294955010,4294955010
+MAC,16,79,44,4294958486,4294958486
+MAC,16,106,80,4294966966,4294966966
+MAC,16,6,217,4294966732,4294966732
+MAC,16,179,27,4294964653,4294964653
+MAC,16,169,155,6144,6144
+MAC,16,46,116,11480,11480
+MAC,16,144,176,20440,20440
+MAC,16,28,119,23772,23772
+MAC,16,244,57,23088,23088
+MAC,16,199,104,17160,17160
+MAC,16,179,183,22781,22781
+MAC,16,186,10,22081,22081
+MAC,16,190,169,27823,27823
+MAC,16,233,216,28743,28743
+MAC,16,182,63,24081,24081
+MAC,16,124,245,22717,22717
+MAC,16,231,36,21817,21817
+MAC,16,41,174,18455,18455
+MAC,16,166,157,27365,27365
+MAC,16,59,250,27011,27011
+MAC,16,54,137,20585,20585
+MAC,16,215,179,23742,23742
+MAC,16,0,43,23742,23742
+MAC,16,177,94,16316,16316
+MAC,16,175,14,15182,15182
+MAC,16,140,44,10078,10078
+MAC,16,162,55,4908,4908
+MAC,16,91,40,8548,8548
+MAC,16,251,195,8853,8853
+MAC,16,102,37,12627,12627
+MAC,16,82,222,9839,9839
+MAC,16,251,74,9469,9469
+MAC,16,127,211,3754,3754
+MAC,16,135,21,1213,1213
+MAC,16,197,186,5343,5343
+MAC,16,240,131,7343,7343
+MAC,16,12,3,7379,7379
+MAC,16,10,114,8519,8519
+MAC,16,143,148,20723,20723
+MAC,16,191,251,21048,21048
+MAC,16,200,142,27432,27432
+MAC,16,73,146,19402,19402
+MAC,16,220,114,15298,15298
+MAC,16,159,105,5113,5113
+MAC,16,127,72,14257,14257
+MAC,16,10,48,14737,14737
+MAC,16,128,215,19985,19985
+MAC,16,6,79,20459,20459
+MAC,16,170,197,25533,25533
+MAC,16,84,152,16797,16797
+MAC,16,161,4,16417,16417
+MAC,16,199,127,9178,9178
+MAC,16,185,179,14645,14645
+MAC,16,213,180,17913,17913
+MAC,16,127,82,28327,28327
+MAC,16,127,74,37725,37725
+MAC,16,218,59,35483,35483
+ALU,0,0,0,65536,65536
+ALU,0,255,255,131326,131326
+ALU,0,127,1,524416,524416
+ALU,0,128,1,129,129
+ALU,0,7,3,10,10
+ALU,0,50,0,50,50
+ALU,0,146,176,655426,655426
+ALU,0,79,38,117,117
+ALU,0,192,245,131253,131253
+ALU,0,245,199,131260,131260
+ALU,0,243,85,131144,131144
+ALU,0,140,181,655425,655425
+ALU,0,161,66,227,227
+ALU,0,152,36,188,188
+ALU,0,44,11,55,55
+ALU,0,217,40,131073,131073
+ALU,0,90,8,98,98
+ALU,0,98,255,131169,131169
+ALU,0,182,123,131121,131121
+ALU,0,85,96,524469,524469
+ALU,0,236,135,655475,655475
+ALU,0,239,220,131275,131275
+ALU,1,0,0,65536,65536
+ALU,1,255,255,65536,65536
+ALU,1,127,1,126,126
+ALU,1,128,1,524415,524415
+ALU,1,7,3,4,4
+ALU,1,50,0,50,50
+ALU,1,116,140,655592,655592
+ALU,1,114,4,110,110
+ALU,1,181,207,131302,131302
+ALU,1,71,69,2,2
+ALU,1,30,215,131143,131143
+ALU,1,247,121,524414,524414
+ALU,1,99,240,131187,131187
+ALU,1,181,130,51,51
+ALU,1,175,170,5,5
+ALU,1,211,77,134,134
+ALU,1,122,189,655549,655549
+ALU,1,23,184,131167,131167
+ALU,1,14,94,131248,131248
+ALU,1,232,126,524394,524394
+ALU,1,53,114,131267,131267
+ALU,1,24,136,655504,655504
+ALU,2,0,0,65536,65536
+ALU,2,255,255,255,255
+ALU,2,127,1,1,1
+ALU,2,128,1,65536,65536
+ALU,2,7,3,3,3
+ALU,2,50,0,65536,65536
+ALU,2,14,53,4,4
+ALU,2,50,35,34,34
+ALU,2,191,213,149,149
+ALU,2,137,84,65536,65536
+ALU,2,196,240,192,192
+ALU,2,242,157,144,144
+ALU,2,78,81,64,64
+ALU,2,42,160,32,32
+ALU,2,80,173,65536,65536
+ALU,2,8,178,65536,65536
+ALU,2,233,153,137,137
+ALU,2,213,224,192,192
+ALU,2,164,99,32,32
+ALU,2,124,209,80,80
+ALU,2,181,232,160,160
+ALU,2,4,6,4,4
+ALU,3,0,0,65536,65536
+ALU,3,255,255,255,255
+ALU,3,127,1,127,127
+ALU,3,128,1,129,129
+ALU,3,7,3,7,7
+ALU,3,50,0,50,50
+ALU,3,162,210,242,242
+ALU,3,100,10,110,110
+ALU,3,203,102,239,239
+ALU,3,186,187,187,187
+ALU,3,202,37,239,239
+ALU,3,64,211,211,211
+ALU,3,233,87,255,255
+ALU,3,9,199,207,207
+ALU,3,148,176,180,180
+ALU,3,43,234,235,235
+ALU,3,250,227,251,251
+ALU,3,241,181,245,245
+ALU,3,194,76,206,206
+ALU,3,201,97,233,233
+ALU,3,160,158,190,190
+ALU,3,29,109,125,125
+ALU,4,0,0,65536,65536
+ALU,4,255,255,65536,65536
+ALU,4,127,1,126,126
+ALU,4,128,1,129,129
+ALU,4,7,3,4,4
+ALU,4,50,0,50,50
+ALU,4,18,72,90,90
+ALU,4,91,244,175,175
+ALU,4,15,196,203,203
+ALU,4,97,91,58,58
+ALU,4,168,33,137,137
+ALU,4,98,217,187,187
+ALU,4,18,190,172,172
+ALU,4,178,170,24,24
+ALU,4,243,145,98,98
+ALU,4,153,20,141,141
+ALU,4,36,208,244,244
+ALU,4,154,4,158,158
+ALU,4,226,189,95,95
+ALU,4,174,240,94,94
+ALU,4,57,66,123,123
+ALU,4,72,59,115,115
+ALU,5,0,0,65536,65536
+ALU,5,255,255,131326,131326
+ALU,5,127,1,254,254
+ALU,5,128,1,196608,196608
+ALU,5,7,3,14,14
+ALU,5,50,0,100,100
+ALU,5,190,247,131196,131196
+ALU,5,169,157,131154,131154
+ALU,5,143,240,131102,131102
+ALU,5,170,193,131156,131156
+ALU,5,175,17,131166,131166
+ALU,5,176,39,131168,131168
+ALU,5,104,186,208,208
+ALU,5,191,200,131198,131198
+ALU,5,56,171,112,112
+ALU,5,158,1,131132,131132
+ALU,5,66,106,132,132
+ALU,5,172,116,131160,131160
+ALU,5,130,55,131076,131076
+ALU,5,149,218,131114,131114
+ALU,5,167,148,131150,131150
+ALU,5,120,215,240,240
+ALU,6,0,0,65536,65536
+ALU,6,255,255,131199,131199
+ALU,6,127,1,131135,131135
+ALU,6,128,1,64,64
+ALU,6,7,3,131075,131075
+ALU,6,50,0,25,25
+ALU,6,206,94,103,103
+ALU,6,176,35,88,88
+ALU,6,57,100,131100,131100
+ALU,6,150,193,75,75
+ALU,6,102,189,51,51
+ALU,6,77,119,131110,131110
+ALU,6,171,8,131157,131157
+ALU,6,159,57,131151,131151
+ALU,6,79,182,131111,131111
+ALU,6,168,58,84,84
+ALU,6,174,153,87,87
+ALU,6,24,109,12,12
+ALU,6,251,188,131197,131197
+ALU,6,144,10,72,72
+ALU,6,206,230,103,103
+ALU,6,200,65,100,100
+ALU,7,0,0,65536,65536
+ALU,7,255,255,327169,327169
+ALU,7,127,1,127,127
+ALU,7,128,1,128,128
+ALU,7,7,3,21,21
+ALU,7,50,0,65536,65536
+ALU,7,82,108,8856,8856
+ALU,7,30,219,6570,6570
+ALU,7,16,183,2928,2928
+ALU,7,57,210,11970,11970
+ALU,7,79,145,11455,11455
+ALU,7,90,75,6750,6750
+ALU,7,122,183,22326,22326
+ALU,7,222,254,318532,318532
+ALU,7,73,89,6497,6497
+ALU,7,22,42,924,924
+ALU,7,57,171,9747,9747
+ALU,7,113,61,6893,6893
+ALU,7,72,153,11016,11016
+ALU,7,64,237,15168,15168
+ALU,7,199,216,305128,305128
+ALU,7,143,233,295463,295463
+ALU,8,0,0,851967,851967
+ALU,8,255,255,1,1
+ALU,8,127,1,127,127
+ALU,8,128,1,128,128
+ALU,8,7,3,258,258
+ALU,8,50,0,851967,851967
+ALU,8,170,124,11777,11777
+ALU,8,199,15,1037,1037
+ALU,8,47,193,12032,12032
+ALU,8,11,28,2816,2816
+ALU,8,254,85,21506,21506
+ALU,8,211,11,531,531
+ALU,8,35,70,8960,8960
+ALU,8,29,234,7424,7424
+ALU,8,16,197,4096,4096
+ALU,8,249,34,2823,2823
+ALU,8,199,219,313088,313088
+ALU,8,133,6,278,278
+ALU,8,60,122,15360,15360
+ALU,8,116,5,279,279
+ALU,8,48,51,12288,12288
+ALU,8,179,221,307968,307968
+adjacent ADD/DIV0,19,4,5,4294901769,4294901769
+memory full/reset/stall,18,0,0,0,0
+memory captured word,20,0,0,10,10
+memory captured word,20,1,0,20,20
+memory captured word,20,2,0,30,30
+memory captured word,20,3,0,40,40
+memory captured word,20,4,0,50,50
+memory captured word,20,5,0,60,60
+memory captured word,20,6,0,70,70
+memory captured word,20,7,0,80,80
+memory captured word,20,8,0,10,10
+memory captured word,20,9,0,20,20
+memory captured word,20,10,0,30,30
+memory captured word,20,11,0,40,40
+memory captured word,20,12,0,50,50
+memory captured word,20,13,0,60,60
+memory captured word,20,14,0,70,70
+memory captured word,20,15,0,80,80
+memory captured word,20,16,0,10,10
+memory captured word,20,17,0,20,20
+memory captured word,20,18,0,30,30
+memory captured word,20,19,0,40,40
+memory captured word,20,20,0,50,50
+memory captured word,20,21,0,60,60
+memory captured word,20,22,0,70,70
+memory captured word,20,23,0,80,80
+memory captured word,20,24,0,10,10
+memory captured word,20,25,0,20,20
+memory captured word,20,26,0,30,30
+memory captured word,20,27,0,40,40
+memory captured word,20,28,0,50,50
+memory captured word,20,29,0,60,60
+memory captured word,20,30,0,70,70
+memory captured word,20,31,0,80,80
+memory captured word,20,32,0,10,10
+memory captured word,20,33,0,20,20
+memory captured word,20,34,0,30,30
+memory captured word,20,35,0,40,40
+memory captured word,20,36,0,50,50
+memory captured word,20,37,0,60,60
+memory captured word,20,38,0,70,70
+memory captured word,20,39,0,80,80
+memory captured word,20,40,0,10,10
+memory captured word,20,41,0,20,20
+memory captured word,20,42,0,30,30
+memory captured word,20,43,0,40,40
+memory captured word,20,44,0,50,50
+memory captured word,20,45,0,60,60
+memory captured word,20,46,0,70,70
+memory captured word,20,47,0,80,80
+memory captured word,20,48,0,10,10
+memory captured word,20,49,0,20,20
+memory captured word,20,50,0,30,30
+memory captured word,20,51,0,40,40
+memory captured word,20,52,0,50,50
+memory captured word,20,53,0,60,60
+memory captured word,20,54,0,70,70
+memory captured word,20,55,0,80,80
+memory captured word,20,56,0,10,10
+memory captured word,20,57,0,20,20
+memory captured word,20,58,0,30,30
+memory captured word,20,59,0,40,40
+memory captured word,20,60,0,50,50
+memory captured word,20,61,0,60,60
+memory captured word,20,62,0,70,70
+memory captured word,20,63,0,80,80
+memory full/reset/stall,18,3,0,0,0
+memory captured word,20,0,0,40,40
+memory captured word,20,1,0,50,50
+memory captured word,20,2,0,60,60
+memory captured word,20,3,0,70,70
+memory captured word,20,4,0,80,80
+memory captured word,20,5,0,10,10
+memory captured word,20,6,0,20,20
+memory captured word,20,7,0,30,30
+memory captured word,20,8,0,40,40
+memory captured word,20,9,0,50,50
+memory captured word,20,10,0,60,60
+memory captured word,20,11,0,70,70
+memory captured word,20,12,0,80,80
+memory captured word,20,13,0,10,10
+memory captured word,20,14,0,20,20
+memory captured word,20,15,0,30,30
+memory captured word,20,16,0,40,40
+memory captured word,20,17,0,50,50
+memory captured word,20,18,0,60,60
+memory captured word,20,19,0,70,70
+memory captured word,20,20,0,80,80
+memory captured word,20,21,0,10,10
+memory captured word,20,22,0,20,20
+memory captured word,20,23,0,30,30
+memory captured word,20,24,0,40,40
+memory captured word,20,25,0,50,50
+memory captured word,20,26,0,60,60
+memory captured word,20,27,0,70,70
+memory captured word,20,28,0,80,80
+memory captured word,20,29,0,10,10
+memory captured word,20,30,0,20,20
+memory captured word,20,31,0,30,30
+memory captured word,20,32,0,40,40
+memory captured word,20,33,0,50,50
+memory captured word,20,34,0,60,60
+memory captured word,20,35,0,70,70
+memory captured word,20,36,0,80,80
+memory captured word,20,37,0,10,10
+memory captured word,20,38,0,20,20
+memory captured word,20,39,0,30,30
+memory captured word,20,40,0,40,40
+memory captured word,20,41,0,50,50
+memory captured word,20,42,0,60,60
+memory captured word,20,43,0,70,70
+memory captured word,20,44,0,80,80
+memory captured word,20,45,0,10,10
+memory captured word,20,46,0,20,20
+memory captured word,20,47,0,30,30
+memory captured word,20,48,0,40,40
+memory captured word,20,49,0,50,50
+memory captured word,20,50,0,60,60
+memory captured word,20,51,0,70,70
+memory captured word,20,52,0,80,80
+memory captured word,20,53,0,10,10
+memory captured word,20,54,0,20,20
+memory captured word,20,55,0,30,30
+memory captured word,20,56,0,40,40
+memory captured word,20,57,0,50,50
+memory captured word,20,58,0,60,60
+memory captured word,20,59,0,70,70
+memory captured word,20,60,0,80,80
+memory captured word,20,61,0,10,10
+memory captured word,20,62,0,20,20
+memory captured word,20,63,0,30,30
+memory full/reset/stall,18,255,0,0,0
+memory captured word,20,0,0,80,80
+memory captured word,20,1,0,10,10
+memory captured word,20,2,0,20,20
+memory captured word,20,3,0,30,30
+memory captured word,20,4,0,40,40
+memory captured word,20,5,0,50,50
+memory captured word,20,6,0,60,60
+memory captured word,20,7,0,70,70
+memory captured word,20,8,0,80,80
+memory captured word,20,9,0,10,10
+memory captured word,20,10,0,20,20
+memory captured word,20,11,0,30,30
+memory captured word,20,12,0,40,40
+memory captured word,20,13,0,50,50
+memory captured word,20,14,0,60,60
+memory captured word,20,15,0,70,70
+memory captured word,20,16,0,80,80
+memory captured word,20,17,0,10,10
+memory captured word,20,18,0,20,20
+memory captured word,20,19,0,30,30
+memory captured word,20,20,0,40,40
+memory captured word,20,21,0,50,50
+memory captured word,20,22,0,60,60
+memory captured word,20,23,0,70,70
+memory captured word,20,24,0,80,80
+memory captured word,20,25,0,10,10
+memory captured word,20,26,0,20,20
+memory captured word,20,27,0,30,30
+memory captured word,20,28,0,40,40
+memory captured word,20,29,0,50,50
+memory captured word,20,30,0,60,60
+memory captured word,20,31,0,70,70
+memory captured word,20,32,0,80,80
+memory captured word,20,33,0,10,10
+memory captured word,20,34,0,20,20
+memory captured word,20,35,0,30,30
+memory captured word,20,36,0,40,40
+memory captured word,20,37,0,50,50
+memory captured word,20,38,0,60,60
+memory captured word,20,39,0,70,70
+memory captured word,20,40,0,80,80
+memory captured word,20,41,0,10,10
+memory captured word,20,42,0,20,20
+memory captured word,20,43,0,30,30
+memory captured word,20,44,0,40,40
+memory captured word,20,45,0,50,50
+memory captured word,20,46,0,60,60
+memory captured word,20,47,0,70,70
+memory captured word,20,48,0,80,80
+memory captured word,20,49,0,10,10
+memory captured word,20,50,0,20,20
+memory captured word,20,51,0,30,30
+memory captured word,20,52,0,40,40
+memory captured word,20,53,0,50,50
+memory captured word,20,54,0,60,60
+memory captured word,20,55,0,70,70
+memory captured word,20,56,0,80,80
+memory captured word,20,57,0,10,10
+memory captured word,20,58,0,20,20
+memory captured word,20,59,0,30,30
+memory captured word,20,60,0,40,40
+memory captured word,20,61,0,50,50
+memory captured word,20,62,0,60,60
+memory captured word,20,63,0,70,70

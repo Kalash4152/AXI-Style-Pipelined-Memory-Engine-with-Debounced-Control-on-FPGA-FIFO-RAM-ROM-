@@ -1,225 +1,30 @@
-# AXI-Style Pipelined Memory Engine on FPGA
+# AXI-style streaming FIFO, RAM buffer and ROM lookup
+
+RTL and testbench by me; Vivado/LibreLane automation scripted with AI assistance.
+
+An input word transfers on `start && fifo_in_ready`. It moves through two show-ahead buffers and a registered ROM lookup. The consumer accepts the output on `out_valid && out_ready`. The implemented core has 8-bit data and depth 8. ROM address bits [2:0] select 10 × (address + 1). Active-high synchronous reset clears queued transactions. [Core RTL](rtldesign.v) · [FPGA wrapper](fpgaTOP.v)
 
 ## ASIC layout at 100 MHz
 
-LibreLane 3.0.17 routed the `pipeline_top` core using the sky130A high-density standard-cell library. [Final GDSII](ASIC_PORT/final/gds/pipeline_top.gds) · [Build report](ASIC_PORT/STATUS.md)
+LibreLane 3.0.17 implemented `pipeline_top` in sky130A with the high-density standard-cell library. The final layout closes at 10 ns across nine extracted timing corners. [Final GDSII](ASIC_PORT/final/gds/pipeline_top.gds) · [ASIC build report](ASIC_PORT/STATUS.md)
 
-![Final routed layout of the depth-8 memory engine core, 109.845 by 120.565 micrometres](ASIC_PORT/final/render/pipeline_top.png)
+![Final routed layout of AXI-style streaming FIFO, RAM buffer and ROM lookup](ASIC_PORT/final/render/pipeline_top.png)
 
-### Implementation and verification results
-
-| Measurement | Result |
+| Measurement or test | Released result |
 |---|---|
 | Layout dimensions | 109.845 × 120.565 µm |
-| Standard cells | 664 total, including 81 sequential cells |
-| Clock closure | 100 MHz (10 ns) across 9 extracted corners |
-| Worst setup slack | +1.071 ns |
-| Worst hold slack | +0.097 ns |
-| Total negative slack | 0 ns for setup and hold at every corner |
-| Physical verification | 0 routing, Magic and KLayout DRC violations. 0 antenna violations. LVS matched. |
-| Routed-netlist simulation | 512 transfers passed under stalls and reset. All 32 directed transfers completed in three clocks with output ready high |
-| Arty A7-100T board test | All 32 transfers across two runs passed handshake, latency, data and LED checks |
-
-[Per-corner timing](ASIC_PORT/evidence/signoff-corners.csv) · [Physical signoff](ASIC_PORT/evidence/acceptance.log) · [Simulation logs](ASIC_PORT/evidence) · [Board results](verification/captures/20261204_173643_470/results.txt)
-
-## Board verification revision
-
-The default pipeline uses two eight-word buffers and a registered eight-entry ROM. A word transfers on valid and ready at the rising clock edge. DEPTH is a power of two of at least two. ADDR_WIDTH defaults to log2(DEPTH). DATA_WIDTH must represent every ROM address. Invalid configurations fail simulation at time zero. Assert reset across a rising edge to discard queued data. Transfers are disabled while reset is asserted. ROM entry i contains 10*(i+1), truncated to DATA_WIDTH. The button wrapper holds output ready high. The self-checking testbench separately fills, stalls, resets and drains the core.
-
-## Overview
-
-This project implements a **fully synchronous pipelined memory datapath** on FPGA using:
-
-* FIFO buffer
-* Dual-port RAM
-* ROM lookup table
-
-The design follows **AXI-style valid/ready handshaking** and includes **robust button conditioning (synchronization + debounce + edge detection)** for reliable real-world input handling.
-
----
-
-## Architecture
-
-```
-SW → Input → FIFO → RAM → ROM → Output → LED
-              ↑
-           Start (BTN0)
-```
-
-* **FIFO**: Buffers incoming data
-* **RAM**: Intermediate storage (pipeline stage)
-* **ROM**: Lookup table (data transformation)
-* **LED**: Displays processed output
-
----
-
-## Key Features
-
-* Fully pipelined architecture (1 output per cycle after fill)
-* AXI-style valid/ready flow control
-* Parameterized RTL design
-* Debounced and synchronized button inputs
-* Clean top-level modular integration
-* Synthesized and implemented on **Arty A7 FPGA**
-
----
-
-## Button Conditioning (Critical Concept)
-
-Raw button inputs are:
-
-* Asynchronous
-* Noisy (bounce)
-
-### Solution implemented:
-
-```
-Raw Input → 2-FF Synchronizer → Debounce Counter → Edge Detector
-```
-
-* **BTN0 (Start)** → Single-cycle pulse
-* **BTN1 (Reset)** → Stable level signal
-
-This ensures:
-
-* No metastability
-* No multiple triggers
-* Deterministic behavior
-
----
-
-## Operation (How to Run on FPGA)
-
-### Step 1: Reset
-
-Press **BTN1**
-
-* Clears pipeline and output
-* LED = 0
-
-### Step 2: Set Input
-
-Use **SW[3:0]**
-
-* Input expanded to 8-bit internally
-
-### Step 3: Start Processing
-
-Press **BTN0**
-
-* Generates 1-cycle pulse
-* Data enters pipeline
-
-### Step 4: Observe Output
-
-* After pipeline latency
-* LED displays processed value
-
----
-
-## Example
-
-| Input (SW) | Decimal | Output (LED) |
-| ---------- | ------- | ------------ |
-| 1010       | 10      | 11101000     |
-
-Output is **ROM lookup result**, not direct mapping.
-
----
-
-## Timing & Pipeline Behavior
-
-### Pipeline Stages:
-
-1. FIFO
-2. RAM
-3. ROM
-
-### Characteristics:
-
-* **Latency**: ~3 clock cycles
-* **Throughput**: 1 output per cycle (after fill)
-* **Clock**: 100 MHz
-
-### Key Timing Insight:
-
-* All logic is synchronous (posedge clk)
-* No combinational long paths
-* Registered output ensures glitch-free behavior
-
----
-
-## Design Concepts Demonstrated
-
-* Synchronous FIFO design
-* Memory hierarchy (FIFO + RAM + ROM)
-* Pipeline architecture
-* Valid/ready handshake
-* Clock domain safety (synchronization)
-* Debouncing real-world inputs
-* RTL modular design
-
----
-
-## File Structure
-
-```
-├── fpga_top.v           # Top module (integration)
-├── btn_conditioner.v    # Input conditioning (sync + debounce)
-├── pipeline_top.v       # Core pipeline
-├── fifo.v               # FIFO module
-├── ram_dp.v             # Dual-port RAM
-├── rom.v                # Lookup table
-├── constraints.xdc      # FPGA pin constraints
-```
-
----
-
-## Waveform
-
-
-<img width="1576" height="615" alt="image" src="https://github.com/user-attachments/assets/0727e012-4abc-4e33-9c93-8ac76e908297" />
-
-
----
-
-## FPGA Used
-
-* **Board**: Arty A7-100T
-* **Clock**: 100 MHz
-
----
-
-## Future Improvements
-
-* Add AXI-Stream interface
-* Introduce backpressure handling (out_ready control)
-* Extend to cache controller / memory hierarchy
-* Add testbench with self-checking
-
----
-
-## Author
-
-Designed as part of VLSI-focused FPGA learning and system design practice.
-
-
-## Arty A7-100T verification, 4 December 2026
-
-All 32 board transfers passed. Both runs covered switch values 0 through 15 and returned the expected data three clocks after acceptance. The LED bus latched each result. [Board captures](verification/captures/20261204_173643_470) · [Implementation reports](verification/implementation) · [RTL regressions](verification/simulation).
-
-From the repository root, check the saved FPGA traces with Python 3:
-
-```powershell
-python verification/check_memory_live.py verification/captures/20261204_173643_470
-```
-
-To repeat the experiment, program the board with [the tested bitstream and matching debug probes](verification/programming). With Vivado 2024.1 on PATH, run:
-
-```powershell
-& .\verification\run_memory_live.ps1
-```
-
-Follow the switch and button prompts. The runner saves a new timestamped capture folder and grades both runs. Supply `-Vivado` with the full path to `vivado.bat` if needed. For a rebuilt image, supply `-ImageDirectory` with the folder containing the matching `.bit` and `.ltx` files. Earlier bring-up captures are under [diagnostics](verification/diagnostics).
-
-To rebuild, source `verification/prepare_vivado.tcl` from a neutral Vivado Tcl console opened in the repository root, then select **Generate Bitstream**.
+| ASIC area and standard cells | 13,243.5 µm² and 664 standard cells |
+| ASIC worst setup / hold slack | +1.071 ns / +0.097 ns. Zero setup and hold TNS at every corner. |
+| Physical signoff | Zero router, Magic and KLayout DRC violations, zero antenna violations, matching LVS and zero stream-out XOR differences |
+| RTL and routed-netlist verification | 512 ordered RTL transfers at each depth 2, 4, 8 and 16. The routed depth-8 core passed 512 transfers under stalls and reset plus 32 fixed-latency checks |
+| Arty A7-100T implementation | Vivado 2024.1 at 100 MHz. Worst setup / hold slack +4.603 ns / +0.017 ns. |
+| USB UART board probe | 384 readbacks and six full/reset/stall signature checks passed across two sequences |
+| Switch-and-button board test | Two resets and 32 transfers. Every switch value 0–15 produced the expected result three clocks after acceptance with output ready high. |
+
+[Complete run history and reproduction commands](verification/RUNS.md) · [FPGA implementation reports](verification/implementation) · [Physical signoff](ASIC_PORT/evidence/acceptance.log) · [Timing by corner](ASIC_PORT/evidence/signoff-corners.csv)
+
+## Use the release
+
+- **Check the board results offline.** Run `python verification/check_memory_live.py verification/captures/20261204_173643_470` from the repository root. [Raw ILA captures and grades](verification/captures/20261204_173643_470)
+- **Repeat the board test.** Program the Arty A7-100T with the matching bitstream and probes, then run `.\verification\run_memory_live.ps1` in Windows PowerShell. Follow each switch and button prompt. [Programming files](verification/programming)
+- **Integrate the ASIC core.** Use the LEF, netlist, timing libraries, extracted parasitics and GDSII from the final export. The physical results cover the core. Chip-level pads, package power delivery and silicon operation remain unverified. [Integration views](ASIC_PORT/final) · [Resolved configuration](ASIC_PORT/evidence/resolved.json)
