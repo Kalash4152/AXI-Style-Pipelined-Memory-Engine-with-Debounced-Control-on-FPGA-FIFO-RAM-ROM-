@@ -32,7 +32,12 @@ btn_conditioner u_btn_rst (
 
 // ================= INPUT DATA =================
 wire [7:0] in_data;
-assign in_data = {4'b0000, sw};
+(* ASYNC_REG = "TRUE" *) reg [3:0] sw_meta, sw_sync;
+always @(posedge CLK100MHZ) begin
+    sw_meta <= sw;
+    sw_sync <= sw_meta;
+end
+assign in_data = {4'b0000, sw_sync};
 
 
 // ================= PIPELINE =================
@@ -80,7 +85,7 @@ module btn_conditioner #(
 );
 
     // -------- Synchronizer --------
-    (* ASYNC_REG = "TRUE" *) reg ff1, ff2;
+    (* ASYNC_REG = "TRUE" *) reg ff1 = 0, ff2 = 0;
     always @(posedge clk) begin
         ff1 <= btn_raw;
         ff2 <= ff1;
@@ -89,8 +94,8 @@ module btn_conditioner #(
 
 
     // -------- Debounce --------
-    reg [20:0] count;
-    reg stable;
+    reg [$clog2(COUNT_MAX+2)-1:0] count = 0;
+    reg stable = 0;
 
     always @(posedge clk) begin
         if (rst) begin
@@ -115,7 +120,7 @@ module btn_conditioner #(
 
 
     // -------- Edge Detect --------
-    reg stable_d;
+    reg stable_d = 0;
 
     always @(posedge clk) begin
         if (rst)

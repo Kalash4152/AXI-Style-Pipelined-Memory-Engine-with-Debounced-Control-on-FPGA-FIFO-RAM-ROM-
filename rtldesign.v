@@ -12,7 +12,7 @@
 module fifo_stream #(
     parameter DATA_WIDTH = 8,
     parameter DEPTH      = 8,
-    parameter ADDR_WIDTH = 3        // must equal log2(DEPTH)
+    parameter ADDR_WIDTH = $clog2(DEPTH)        // must equal log2(DEPTH)
 )(
     input  wire                     clk,
     input  wire                     rst,
@@ -108,16 +108,15 @@ endmodule
 
 // ============================================================
 //  ram_stream.v
-//  Functionally identical to fifo_stream but uses a separately
-//  named memory so Vivado can infer it as a block RAM (BRAM)
-//  rather than distributed LUT-RAM when DEPTH is large enough.
+//  Second stream buffer. The asynchronous read supports show-ahead
+//  semantics and is compatible with distributed memory.
 //
 //  Same wr_en / rd_en refactor and combinatorial-read fix apply.
 // ============================================================
 module ram_stream #(
     parameter DATA_WIDTH = 8,
     parameter DEPTH      = 8,
-    parameter ADDR_WIDTH = 3
+    parameter ADDR_WIDTH = $clog2(DEPTH)
 )(
     input  wire                     clk,
     input  wire                     rst,
@@ -198,7 +197,7 @@ endmodule
 module rom_lut #(
     parameter DATA_WIDTH = 8,
     parameter DEPTH      = 8,
-    parameter ADDR_WIDTH = 3
+    parameter ADDR_WIDTH = $clog2(DEPTH)
 )(
     input  wire                     clk,
     input  wire                     rst,
@@ -217,19 +216,14 @@ module rom_lut #(
     // ── ROM contents (synthesises to LUT-ROM or BRAM) ─────
     reg [DATA_WIDTH-1:0] rom_mem [0:DEPTH-1];
 
+    integer i;
     initial begin
-        rom_mem[0] = 8'd10;
-        rom_mem[1] = 8'd20;
-        rom_mem[2] = 8'd30;
-        rom_mem[3] = 8'd40;
-        rom_mem[4] = 8'd50;
-        rom_mem[5] = 8'd60;
-        rom_mem[6] = 8'd70;
-        rom_mem[7] = 8'd80;
+        for (i=0; i<DEPTH; i=i+1)
+            rom_mem[i] = 10*(i+1);
     end
 
     // Use only the address bits from in_data
-    wire [ADDR_WIDTH-1:0] addr = in_data[ADDR_WIDTH-1:0];
+    wire [ADDR_WIDTH-1:0] addr = in_data;
 
     // ── Backpressure: accept new data when output slot is free ──
     // "Elastic buffer" condition:
@@ -276,7 +270,7 @@ endmodule
 module pipeline_top #(
     parameter DATA_WIDTH = 8,
     parameter DEPTH      = 8,
-    parameter ADDR_WIDTH = 3
+    parameter ADDR_WIDTH = $clog2(DEPTH)
 )(
     input  wire                     clk,
     input  wire                     rst,
@@ -292,6 +286,18 @@ module pipeline_top #(
     input  wire                     out_ready
 );
 
+    // Pointer wrap and ROM address slicing require these widths.
+    generate
+        if (DEPTH < 2 || (DEPTH & (DEPTH-1)) != 0 ||
+            ADDR_WIDTH != $clog2(DEPTH) || DATA_WIDTH < ADDR_WIDTH) begin : invalid_parameters
+            initial $fatal(1,"pipeline_top requires power-of-two DEPTH >= 2, ADDR_WIDTH = log2(DEPTH), and DATA_WIDTH >= ADDR_WIDTH");
+        end
+    endgenerate
+
+    wire fifo_accept, rom_valid;
+    assign fifo_in_ready = !rst && fifo_accept;
+    assign out_valid = !rst && rom_valid;
+
     // ── Stage 1 → Stage 2 interface wires ─────────────────
     wire [DATA_WIDTH-1:0] fifo_out_data;
     wire                  fifo_out_valid;
@@ -303,19 +309,19 @@ module pipeline_top #(
     wire                  ram_out_ready;    // driven by rom_lut.in_ready
 
     // ── Stage 1: Input FIFO buffer ────────────────────────
-    fifo_stream u_fifo (
+    fifo_stream #(.DATA_WIDTH(DATA_WIDTH), .DEPTH(DEPTH), .ADDR_WIDTH(ADDR_WIDTH)) u_fifo (
         .clk      (clk),
         .rst      (rst),
         .in_data  (in_data),
-        .in_valid (start),
-        .in_ready (fifo_in_ready),      // FIX: was left unconnected
+        .in_valid (start && !rst),
+        .in_ready (fifo_accept),
         .out_data (fifo_out_data),
         .out_valid(fifo_out_valid),
         .out_ready(fifo_out_ready)
     );
 
     // ── Stage 2: RAM buffer ───────────────────────────────
-    ram_stream u_ram (
+    ram_stream #(.DATA_WIDTH(DATA_WIDTH), .DEPTH(DEPTH), .ADDR_WIDTH(ADDR_WIDTH)) u_ram (
         .clk      (clk),
         .rst      (rst),
         .in_data  (fifo_out_data),
@@ -327,14 +333,14 @@ module pipeline_top #(
     );
 
     // ── Stage 3: ROM lookup table ─────────────────────────
-    rom_lut u_rom (
+    rom_lut #(.DATA_WIDTH(DATA_WIDTH), .DEPTH(DEPTH), .ADDR_WIDTH(ADDR_WIDTH)) u_rom (
         .clk      (clk),
         .rst      (rst),
         .in_data  (ram_out_data),
         .in_valid (ram_out_valid),
         .in_ready (ram_out_ready),      // backpressure back to RAM
         .out_data (out_data),
-        .out_valid(out_valid),
+        .out_valid(rom_valid),
         .out_ready(out_ready)
     );
 
