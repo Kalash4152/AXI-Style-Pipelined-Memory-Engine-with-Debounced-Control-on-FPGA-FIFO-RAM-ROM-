@@ -42,7 +42,7 @@ assign in_data = {4'b0000, sw_sync};
 
 // ================= PIPELINE =================
 wire [7:0] out_data;
-wire out_valid;
+wire out_valid, input_ready;
 
 pipeline_top uut (
     .clk(CLK100MHZ),
@@ -50,6 +50,7 @@ pipeline_top uut (
 
     .in_data(in_data),
     .start(start_pulse),
+    .fifo_in_ready(input_ready),
 
     .out_data(out_data),
     .out_valid(out_valid),
@@ -65,6 +66,12 @@ always @(posedge CLK100MHZ) begin
         LED <= out_data;
 end
 
+// Clocked snapshot for the FPGA JTAG capture.
+// [23:16] LED, [15:8] output, [7] out_valid, [6] input_ready,
+// [5] start, [4] reset, [3:0] synchronized switches.
+(* MARK_DEBUG = "TRUE", DONT_TOUCH = "TRUE" *) reg [23:0] panel_trace;
+always @(posedge CLK100MHZ)
+    panel_trace <= {LED, out_data, out_valid, input_ready, start_pulse, rst, sw_sync};
 endmodule
 
 
