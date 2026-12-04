@@ -1,0 +1,14 @@
+magic__drc_error__count 0
+klayout__drc_error__count 0
+design__lvs_error__count 0
+antenna__violating__nets 0
+antenna__violating__pins 0
+route__drc_errors 0
+design__xor_difference__count 0
+LEF dimensions (um) ('109.845', '120.565')
+worst setup ns 1.0706760225903746
+worst hold ns 0.0970405450129391
+design__die__area 13243.5
+design__instance__count__stdcell 664
+design__instance__count__class:sequential_cell 81
+violations []

@@ -1,0 +1,32 @@
+{
+  "DESIGN_NAME": "pipeline_top",
+  "VERILOG_FILES": [
+    "dir::../rtldesign.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 10,
+  "FP_CORE_UTIL": 40,
+  "STA_THREADS": 1,
+  "DRT_THREADS": 2,
+  "PNR_SDC_FILE": "dir::implementation.sdc",
+  "SIGNOFF_SDC_FILE": "dir::core.sdc",
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__clkdlybuf*"
+  ],
+  "TIMING_VIOLATION_CORNERS": [
+    "*"
+  ],
+  "HOLD_VIOLATION_CORNERS": [
+    "*"
+  ],
+  "MAX_SLEW_VIOLATION_CORNERS": [
+    "*"
+  ],
+  "MAX_CAP_VIOLATION_CORNERS": [
+    "*"
+  ],
+  "CTS_DISTANCE_BETWEEN_BUFFERS": 25,
+  "CTS_SINK_CLUSTERING_SIZE": 8,
+  "CTS_SINK_CLUSTERING_MAX_DIAMETER": 75
+}

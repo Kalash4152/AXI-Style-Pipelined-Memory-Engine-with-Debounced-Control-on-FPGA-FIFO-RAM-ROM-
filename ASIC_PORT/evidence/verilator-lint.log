@@ -1,0 +1,19 @@
+%Warning-WIDTHTRUNC: /home/kalash/asic/github_axi/rtldesign.v:222:24: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's MULS generates 32 bits.
+                                                                    : ... note: In instance 'pipeline_top.u_rom'
+  222 |             rom_mem[i] = 10*(i+1);
+      |                        ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.044
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: /home/kalash/asic/github_axi/rtldesign.v:226:32: Operator ASSIGNW expects 3 bits on the Assign RHS, but Assign RHS's VARREF 'in_data' generates 8 bits.
+                                                                    : ... note: In instance 'pipeline_top.u_rom'
+  226 |     wire [ADDR_WIDTH-1:0] addr = in_data;
+      |                                ^
+%Warning-UNUSEDSIGNAL: /home/kalash/asic/github_axi/rtldesign.v:206:37: Bits of signal are not used: 'in_data'[7:3]
+                                                                      : ... note: In instance 'pipeline_top.u_rom'
+  206 |     input  wire [DATA_WIDTH-1:0]    in_data,     
+      |                                     ^~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.044
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+- V e r i l a t i o n   R e p o r t: Verilator 5.044 2026-01-01 rev v5.040
+- Verilator: Built from 0.399 MB sources in 451 modules, into 0.026 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.106 s (elab=0.027, cvt=0.024, bld=0.000); cpu 0.077 s on 1 threads; alloced 28.293 MB

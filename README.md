@@ -1,5 +1,11 @@
 # AXI-Style Pipelined Memory Engine on FPGA
 
+## ASIC layout at 100 MHz
+
+LibreLane 3.0.17 routed the `pipeline_top` core with the sky130A high-density standard-cell library. At the 10 ns clock target, the worst setup slack was **+1.071 ns** and the worst hold slack was **+0.097 ns** across nine extracted timing corners. Setup and hold total negative slack were zero. [Final GDSII](ASIC_PORT/final/gds/pipeline_top.gds) · [Build report](ASIC_PORT/STATUS.md) · [Per-corner timing](ASIC_PORT/evidence/signoff-corners.csv)
+
+Routing, Magic and KLayout reported zero DRC violations. Antenna checks passed and LVS matched. The depth-8 routed netlist passed 512 ordered transfers under stalls and reset. With output ready held high, all 32 directed transfers completed three clocks after acceptance. [Signoff and simulation evidence](ASIC_PORT/evidence)
+
 ## Board verification revision
 
 The default pipeline uses two eight-word buffers and a registered eight-entry ROM. A word transfers on valid and ready at the rising clock edge. DEPTH is a power of two of at least two. ADDR_WIDTH defaults to log2(DEPTH). DATA_WIDTH must represent every ROM address. Invalid configurations fail simulation at time zero. Assert reset across a rising edge to discard queued data. Transfers are disabled while reset is asserted. ROM entry i contains 10*(i+1), truncated to DATA_WIDTH. The button wrapper holds output ready high. The self-checking testbench separately fills, stalls, resets and drains the core.

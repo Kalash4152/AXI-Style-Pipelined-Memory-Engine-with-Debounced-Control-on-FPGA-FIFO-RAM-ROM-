@@ -1,0 +1,11 @@
+- cell: pipeline_top
+  inout: []
+  input:
+  - in_data[3]
+  - in_data[4]
+  - in_data[5]
+  - in_data[6]
+  - in_data[7]
+  output:
+  - out_data[0]
+  - out_data[7]
