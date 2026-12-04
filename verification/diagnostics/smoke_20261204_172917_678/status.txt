@@ -1,0 +1,3 @@
+Diagnostic session. Excluded from the passing board results.
+WARNING: [Labtools 27-3361] The debug hub core was not detected.
+Expected programmed memory ILA. Found: 

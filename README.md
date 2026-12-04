@@ -180,3 +180,24 @@ Output is **ROM lookup result**, not direct mapping.
 ## Author
 
 Designed as part of VLSI-focused FPGA learning and system design practice.
+
+
+## Arty A7-100T verification, 4 December 2026
+
+All 32 board transfers passed. Both runs covered switch values 0 through 15 and returned the expected data three clocks after acceptance. The LED bus latched each result. [Board captures](verification/captures/20261204_173643_470) · [Implementation reports](verification/implementation) · [RTL regressions](verification/simulation).
+
+From the repository root, check the saved FPGA traces with Python 3:
+
+```powershell
+python verification/check_memory_live.py verification/captures/20261204_173643_470
+```
+
+To repeat the experiment, program the board with [the tested bitstream and matching debug probes](verification/programming). With Vivado 2024.1 on PATH, run:
+
+```powershell
+& .\verification\run_memory_live.ps1
+```
+
+Follow the switch and button prompts. The runner saves a new timestamped capture folder and grades both runs. Supply `-Vivado` with the full path to `vivado.bat` if needed. For a rebuilt image, supply `-ImageDirectory` with the folder containing the matching `.bit` and `.ltx` files. Earlier bring-up captures are under [diagnostics](verification/diagnostics).
+
+To rebuild, source `verification/prepare_vivado.tcl` from a neutral Vivado Tcl console opened in the repository root, then select **Generate Bitstream**.

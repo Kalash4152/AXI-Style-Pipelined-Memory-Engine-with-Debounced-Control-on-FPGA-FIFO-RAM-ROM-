@@ -1,0 +1,3 @@
+*.bit binary
+*.ila binary
+*.ltx -text
